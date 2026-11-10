@@ -591,8 +591,7 @@ nav { background:#fff; border-bottom:2px solid var(--border); display:flex; flex
       <span class="level-badge" id="lvl-screening">📍 Statistisch sector (2025)</span>
       <div class="tgl-pill">
         <span class="tgl-opt active" onclick="setScrLayer('sector',this)">Sector</span>
-        <span class="tgl-opt" onclick="setScrLayer('wijk',this)">Wijk</span>
-        <span class="tgl-opt" onclick="setScrLayer('buurt',this)">Buurt</span>
+        <span class="tgl-opt" onclick="setScrLayer('buurt',this)">8 Buurten</span>
         <span class="tgl-opt" onclick="setScrLayer('stad',this)">Genk stad</span>
       </div>
     </div>
@@ -694,7 +693,7 @@ nav { background:#fff; border-bottom:2px solid var(--border); display:flex; flex
     </div>
     <div class="panel-section" id="vac-detail-section" style="display:none">
       <div style="display:flex;justify-content:space-between;align-items:center">
-        <h4>Registratiegraad per geboortejaar (Vaccinnet)</h4>
+        <h4>Registratiegraad in Genk per geboortejaar (Vaccinnet)</h4>
         <button class="expand-btn" onclick="openVacModal('regist')" title="Vergroot grafiek">⛶</button>
       </div>
       <div style="min-height:160px"><canvas id="chart-vac-regist"></canvas></div>
@@ -1796,7 +1795,7 @@ function updateScrBarChart(){
   if(scrBarChart){
     scrBarChart.data.labels = d.labels;
     scrBarChart.data.datasets[0].data = d.rates;
-    scrBarChart.data.datasets[0].backgroundColor = d.buurten.map(b=>BCOLOR[b]||'#999');
+    scrBarChart.data.datasets[0].backgroundColor = d.buurten.map(b=>BCOLOR8[b]||'#999');
     scrBarChart._refData = d;
     scrBarChart.update();
   }
