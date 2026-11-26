@@ -3003,20 +3003,26 @@ function initHuisartsen(){
   }
 
   // Legenda opbouwen
-  const gebruikteSd = [...new Set(PRAKTIJKEN.map(p=>p.stadsdeel))].sort();
   const legEl = document.getElementById('ha-leg-items');
-  gebruikteSd.forEach(sd=>{
-    const kleur = BCOLOR8[sd]||'#888';
+  legEl.innerHTML = ''; // Clear previous items
+  const campSds = ["Genk-Noord", "Genk-Oost", "Genk-West", "Genk-Centrum"];
+  campSds.forEach(sd=>{
+    const kleur = CAMP_COLORS[sd];
     const row = document.createElement('div');
     row.className='leg-row';
     row.innerHTML=`<div class="leg-swatch" style="background:${kleur};border-radius:50%"></div><span>${sd}</span>`;
     legEl.appendChild(row);
   });
+  // Add white swatch for Andere buurten
+  const otherRow = document.createElement('div');
+  otherRow.className='leg-row';
+  otherRow.innerHTML=`<div class="leg-swatch" style="background:#ffffff;border-radius:50%"></div><span>Andere buurten</span>`;
+  legEl.appendChild(otherRow);
 
   // Tabel opbouwen
   const tbody = document.getElementById('ha-tbody');
   PRAKTIJKEN.forEach(p=>{
-    const kleur = BCOLOR8[p.stadsdeel]||'#888';
+    const kleur = CAMP_COLORS[p.stadsdeel]||'#888';
     const metingen = sheetsIdx[p.naam] || [];
     const artsenHtml = p.artsen.join('<br>');
     const basisCellen = `<td style="border-left:3px solid ${kleur};padding-left:8px;font-weight:600">${p.naam}</td>`
@@ -3051,19 +3057,32 @@ function initHuisartsen(){
   // Markers op kaart
   PRAKTIJKEN.forEach(p=>{
     if(!p.lat||!p.lng) return;
-    const kleur = BCOLOR8[p.stadsdeel]||'#888';
+
+    let kleur = CAMP_COLORS[p.stadsdeel];
+    let outlineKleur = '#fff'; // Default white outline for campaign neighborhoods
+    let tekstKleur = kleur;
+    // If it's not a campaign neighborhood, make it white with a grey outline
+    if (!kleur) {kleur = '#ffffff'; outlineKleur = '#888888'; tekstKleur = '#555555';}
+
     const metingen = sheetsIdx[p.naam] || [];
     const laatste = metingen[metingen.length-1] || {};
     const hasBhk = laatste.bhk_pct!=null&&laatste.bhk_pct!=='';
     const hasHpv = laatste.hpv_pct!=null&&laatste.hpv_pct!=='';
 
     const marker = L.circleMarker([p.lat,p.lng],{
-      radius: 10, color: '#fff', weight: 2, fillColor: kleur, fillOpacity: 0.88
+      radius: 10,
+      color: outlineKleur,
+      weight: 2,
+      fillColor: kleur,
+      fillOpacity: 0.88
     }).addTo(m);
 
     if(hasBhk && hasHpv){
       L.circleMarker([p.lat,p.lng],{
-        radius:14, color:kleur, weight:2, fill:false
+        radius:14,
+        color: kleur,
+        weight:2,
+        fill:false
       }).addTo(m);
     }
 
@@ -3083,7 +3102,7 @@ function initHuisartsen(){
     marker.bindTooltip(`
       <div class="tt-title">${p.naam}</div>
       <div class="tt-row"><span class="tt-lbl">Adres</span><span class="tt-val">${p.adres}</span></div>
-      <div class="tt-row"><span class="tt-lbl">Stadsdeel</span><span class="tt-val" style="color:${kleur}">${p.stadsdeel}</span></div>
+      <div class="tt-row"><span class="tt-lbl">Stadsdeel</span><span class="tt-val" style="color:${tekstKleur}; font-weight:700;">${p.stadsdeel}</span></div>
       <div class="tt-row"><span class="tt-lbl">Wijk</span><span class="tt-val">${p.wijk}</span></div>
       ${extraHtml}
       <div style="margin-top:6px;font-size:.76rem;color:#888;font-weight:700">Huisartsen</div>
