@@ -1083,21 +1083,26 @@ let HUISARTSEN_SHEETS = []; // [{praktijk, bhk_pct, hpv_pct}] — optioneel via 
 let APO_GROEPEN_SHEETS = []; // [{apotheek, groep}] — optionele indeling van apotheken, via Google Sheets
 
 const PRAKTIJKEN = [
-  {naam:"Ars Curae",adres:"Koning Boudewijnlaan 43/1",stadsdeel:"Genk-Noord",wijk:"Nieuwe-Kempen",lat:51.01272,lng:5.48901,artsen:["Dr. Candreva Rene","Dr. Caveye Luc","Dr. Duran Bünyamin","Dr. Vanheusden Kobe"]},
   {naam:"Groepspraktijk Doktershuys 30",adres:"Weg naar As 27",stadsdeel:"Genk-Centrum",wijk:"Genk-Centrum-Noord",lat:50.96664,lng:5.50389,artsen:["Dr. Antheunis Kristien","Dr. Buyse Hanne"]},
-  {naam:"Groepspraktijk Luce",adres:"Weg naar As 143/1",stadsdeel:"Bret-Gelieren-Kattevenne",wijk:"Bret",lat:50.98014,lng:5.53029,artsen:["Dr. Berghmans Leo","Dr. De Bruyn Leen", "Dr. Meyers Toon", "Dr. Severeyns Dorien", "Dr. Thielen Liesbeth", "Dr. Hex Chiel"]},
-  {naam:"Huisartsen Box",adres:"Zouwstraat 2",stadsdeel:"Genk-Midden",wijk:"Hasseltweg",lat:50.95857,lng:5.43903,artsen:["Dr. Bijnens Tom","Dr. Breure Karen"]},
-  {naam:"Huisartsenpraktijk Kolderbos",adres:"Hooiweg 134/1",stadsdeel:"Kolderbos-Langerlo",wijk:"Kolderbos",lat:50.94558,lng:5.50083,artsen:["Dr. Bongaerts Anouk"]},
-  {naam:"Artsen Zaveldries",adres:"Guillaume Lambertlaan 88",stadsdeel:"Genk-Noord",wijk:"Driehoeven",lat:51.00574,lng:5.49598,artsen:["Dr. Destino Massimo","Dr. Niesten Benedicte","Dr. Wijnker Thijs"]},
-  {naam:"Geneeskunde voor het Volk Genk",adres:"Keinkesstraat 3A",stadsdeel:"Kolderbos-Langerlo",wijk:"Kolderbos",lat:50.95132,lng:5.50349,artsen:["Dr. Bourgraff Pauline"]},
+  {naam:"Sirona Gezondheidscentrum",adres:"Weg naar As 84",stadsdeel:"Genk-Centrum",wijk:"Genk-Centrum-Noord",lat:50.969455,lng:5.511654,artsen:["Dr. Di Giacinto Debora", "Dr. Gyselaers Jan", "Dr. Horckmans Margot", "Dr. Willems Letitia", "Dr. Yilmaz Noor", "Dr. Boeckmans Joost"]},
+  {naam:"Dr. Olaerts Jos",adres:"Windmolenstraat 8",stadsdeel:"Genk-Centrum",wijk:"Genk-Centrum",lat:50.962972, lng:5.50329,artsen:["Dr. Olaerts Jos"]},
+  {naam:"Dr. Valkeners Raf",adres:"Nieuwe Kuilenweg 25/2",stadsdeel:"Genk-Centrum",wijk:"Genk-Centrum-Noord",lat:50.971649, lng:5.49738,artsen:["Valkeners Raf"]},
+  {naam:"Praktijk 67",adres:"Grotestraat 67",stadsdeel:"Genk-Centrum",wijk:"Genk-Centrum",lat:50.963133, lng:5.492635,artsen:["Dr. Surinx Edith", "Dr Vanderspickken Frederique", "Dr. Renckens Margot"]},
+  {naam:"Ars Curae",adres:"Koning Boudewijnlaan 43/1",stadsdeel:"Genk-Noord",wijk:"Nieuwe-Kempen",lat:51.01272,lng:5.48901,artsen:["Dr. Candreva Rene","Dr. Caveye Luc","Dr. Duran Bünyamin","Dr. Vanheusden Kobe"]},
+  {naam:"Artsen Zaveldries",adres:"Guillaume Lambertlaan 88",stadsdeel:"Genk-Noord",wijk:"Zwartberg-Zuid",lat:51.00574,lng:5.49598,artsen:["Dr. Destino Massimo","Dr. Niesten Benedicte","Dr. Wijnker Thijs"]},
+  {naam:"Huisartsenpraktijk Driehoeven",adres:"Gieterijstraat 14",stadsdeel:"Genk-Noord",wijk:"Driehoeven",lat:51.004978, lng:5.493782,artsen:["Dr. Van Tilborg Tomas", "Dr. Van Tilborg Wouter", "Dr. Van Tilborg Eric", "Dr. Callewaert Floris", "Dr. Jaeken Elke"]},
+  {naam:"Huisartsenpraktijk Zervas",adres:"Hoevenzavellaan 113",stadsdeel:"Genk-Noord",wijk:"Zwartberg-Zuid",lat:51.005072, lng:5.509303,artsen:["Dr. Zervas Evangelos", "Dr. Zervas Sofia", "Dr. Cimini Nadia", "Dr. Zamani Ali", "Dr. De Riek Mia", "Dr. Dessers Noor"]},
+  {naam:"Medisch Integratie Centrum",adres:"Torenlaan 15",stadsdeel:"Genk-Noord",wijk:"Zwartberg-Noord",lat:51.011995, lng:5.514066,artsen:[" "]},
+  {naam:"Groepspraktijk Luce",adres:"Weg naar As 143/1",stadsdeel:"Genk-Oost",wijk:"Bret",lat:50.98014,lng:5.53029,artsen:["Dr. Berghmans Leo","Dr. De Bruyn Leen", "Dr. Meyers Toon", "Dr. Severeyns Dorien", "Dr. Thielen Liesbeth", "Dr. Hex Chiel"]},
   {naam:"Buurtgezondheidscentrum Althea",adres:"Risstraat 22",stadsdeel:"Genk-Oost",wijk:"Waterschei-Noord",lat:51.00259,lng:5.51062,artsen:["Dr. Ben Messaoud Latifa","Dr. Dupont Kobe","Dr. Frints Suzanna","Dr. Nicodemus Peter","Dr. Vanmechelen Patrick"]},
   {naam:"Dr. Giribuola Rina",adres:"Stalenstraat 271",stadsdeel:"Genk-Oost",wijk:"Waterschei-Zuid",lat:50.99016,lng:5.51151,artsen:["Dr. Giribuola Rina"]},
-  {naam:"Dr. Mewis Annelies",adres:"Sledderlo 62",stadsdeel:"Genk-Zuid",wijk:"Oud-Sledderlo",lat:50.93142,lng:5.52111,artsen:["Dr. Mewis Annelies"]},
   {naam:"Dr. Van Aerde Herwig",adres:"Onderwijslaan 81",stadsdeel:"Genk-Oost",wijk:"Waterschei-Zuid",lat:50.99808,lng:5.51152,artsen:["Dr. Van Aerde Herwig"]},
-  {naam:"Medebo",adres:"Heeldstraat 58",stadsdeel:"Bret-Gelieren-Kattevenne",wijk:"Bret",lat:50.97304,lng:5.52731,artsen:["Dr. Denier Willy"]},
+  {naam:"Iasis Huisartsenpraktijk",adres:"André Dumontlaan 208/1",stadsdeel:"Genk-Oost",wijk:"Oud-Waterschei",lat:50.988559, lng:5.53763,artsen:["Dr. Mandravelos Anastasia"]},
+  {naam:"Dr. OKUYAN YOLOGLU",adres:"Onderwijslaan 23A",stadsdeel:"Genk-Oost",wijk:"Waterschei-Zuid",lat:50.997855, lng:5.521796,artsen:["Dr. Okuyan Timur", "Dr. Yologlu Birsen"]},
   {naam:"Groepspraktijk De Boxberg",adres:"Boxbergstraat 33",stadsdeel:"Genk-West",wijk:"Boxbergheide",lat:50.97250,lng:5.45620,artsen:["Dr. Bosmans Carmen","Dr. Bosmans Eva","Dr. Caponi Anselmo","Dr. Caponi Lara","Dr. Ieven Kaat","Dr. Paredis Laurien"]},
   {naam:"Medi-Mine",adres:"Buitenlaan 11",stadsdeel:"Genk-West",wijk:"Winterslag 2 en 4",lat:50.97460,lng:5.46686,artsen:["Dr. Claesen Maarten","Dr. Dezeure Jaak","Dr. Germeaux Jacques","Dr. Lierman Jolien","Dr. Matthys Jolien","Dr. Potargent Bram","Dr. Tournel Amber","Dr. Vanaenrode Michiele","Dr. Verhoeven Nancy"]},
   {naam:"Praktijk Zonhoverheide",adres:"Zonhoverweg 35",stadsdeel:"Genk-West",wijk:"Boxbergheide",lat:50.97440,lng:5.45631,artsen:["Dr. Ampe Emilienne","Dr. Avci Seher","Dr. Grouwels Yves","Dr. Meers Jana","Dr. Najma Manja"]},
+  {naam:"Geneeskunde voor het Volk Genk",adres:"Keinkesstraat 3A",stadsdeel:"Kolderbos-Langerlo",wijk:"Kolderbos",lat:50.95132,lng:5.50349,artsen:["Dr. Bourgraff Pauline"]},
 ];
 
 const APOTHEKEN = [
@@ -1111,12 +1116,13 @@ const APOTHEKEN = [
   {naam:"Apotheek Duchateau Bvba",adres:"Stalenstraat 19",stadsdeel:"Genk-Oost",wijk:"Waterschei-Zuid",lat:50.996515,lng:5.5227401},
   {naam:"Apotheek André Dumont Bvba",adres:"André Dumontlaan 50",stadsdeel:"Genk-Oost",wijk:"Oud-Waterschei",lat:50.9948442,lng:5.5314241},
   {naam:"Apoteek G & J Bijnens Bvba",adres:"Stalenstraat 52",stadsdeel:"Genk-Oost",wijk:"Waterschei-Zuid",lat:50.9940899,lng:5.518964},
+  {naam:"Apotheek Boxberg",adres:"Landwaartslaan 34 A",stadsdeel:"Genk-West",wijk:"Hasseltweg",lat:50.9626712,lng:5.4501385},
   {naam:"Apotheek Winterslag",adres:"Acacialaan 30",stadsdeel:"Genk-West",wijk:"Winterslag 1",lat:50.9766232,lng:5.48592},
   {naam:"Apotheek Geraerts Bvba",adres:"Vennestraat 165",stadsdeel:"Genk-West",wijk:"Oud-Winterslag",lat:50.9792657,lng:5.4912779},
-  {naam:"Apotheek Boxberg",adres:"Landwaartslaan 34 A",stadsdeel:"Genk-Midden",wijk:"Boxbergheide",lat:50.9626712,lng:5.4501385},
   {naam:"Apoteek Lauwers",adres:"Boxbergstraat 90",stadsdeel:"Genk-West",wijk:"Boxbergheide",lat:50.9734426,lng:5.4611},
-  {naam:"Apotheek Bollen Els",adres:"Sledderloweg 26",stadsdeel:"Kolderbos-Langerlo",wijk:"Langerlo",lat:50.9519399,lng:5.5123254},
-  {naam:"Apotheek Synaps Park",adres:"Synaps Park 1190",stadsdeel:"Kolderbos-Langerlo",wijk:"Langerlo",lat:50.9569981,lng:5.5183124},
+  {naam:"Apotheek Roosen Bvba",adres:"Sledderlo 50",stadsdeel:"Genk-Zuid",wijk:"Oud-Sledderlo",50.932737, lng:5.521084},
+  {naam:"Apotheek Bollen Els",adres:"Sledderloweg 26",stadsdeel:"Kolderbos-Langerlo",wijk:"Kolderbos",lat:50.9519399,lng:5.5123254},
+  {naam:"Apotheek Richter",adres:"Richter 5",stadsdeel:"Bret-Gelieren-Kattevenne",wijk:"Bret",lat:50.973757, lng:5.520445},
 ];
 
 // ── CSV HELPERS ───────────────────────────────────────────────────────────────
